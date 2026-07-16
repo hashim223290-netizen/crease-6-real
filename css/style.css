@@ -17,6 +17,11 @@
   --glow:           #5B7FFF;
   --glow-soft:      rgba(91,127,255,.35);
   --glow-softer:    rgba(91,127,255,.15);
+  --text-muted:     #3a3a55;
+
+  /* ---- Surfaces that stay dark regardless of theme (footer, primary CTA) ---- */
+  --band-bg:        #000035;
+  --band-text:      #FAF7F1;
 
   /* ---- Type ---- */
   --font-display: 'Playfair Display', serif;
@@ -55,6 +60,7 @@ body{
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background .35s var(--ease), color .35s var(--ease);
 }
 
 img{ max-width:100%; display:block; }
@@ -73,7 +79,7 @@ h1,h2,h3,h4{
 h1{ font-size: clamp(2.6rem, 5vw, 4.6rem); font-weight:700; }
 h2{ font-size: clamp(2rem, 3.4vw, 3rem); }
 h3{ font-size: clamp(1.4rem, 2vw, 1.8rem); }
-p{ margin:0 0 var(--sp-3); color: #3a3a55; }
+p{ margin:0 0 var(--sp-3); color: var(--text-muted); }
 
 .container{
   max-width: var(--max-w);
@@ -208,8 +214,8 @@ p{ margin:0 0 var(--sp-3); color: #3a3a55; }
 .btn:active{ transform: scale(.97); }
 
 .btn-primary{
-  color:var(--cream);
-  background: linear-gradient(120deg, var(--ink) 0%, #001a6b 45%, var(--glow) 100%);
+  color:var(--band-text);
+  background: linear-gradient(120deg, var(--band-bg) 0%, #001a6b 45%, var(--glow) 100%);
   background-size: 220% 220%;
   box-shadow: 0 8px 30px rgba(0,0,53,.35);
   animation: gradientShift 6s ease infinite;
@@ -353,15 +359,15 @@ section{ padding: var(--sp-6) 0; position:relative; }
 
 /* Footer */
 .site-footer{
-  background: var(--ink); color: rgba(250,247,241,.75);
+  background: var(--band-bg); color: rgba(250,247,241,.75);
   padding: var(--sp-6) 0 var(--sp-3);
   margin-top: var(--sp-7);
 }
 .site-footer a{ color: rgba(250,247,241,.75); transition: color .3s; }
 .site-footer a:hover{ color: var(--gold); }
 .footer-grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: var(--sp-5); }
-.footer-brand{ font-family: var(--font-display); font-size:1.6rem; color:var(--cream); margin-bottom: var(--sp-2); }
-.footer-grid h4{ color: var(--cream); font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; font-family: var(--font-body); font-weight:600; }
+.footer-brand{ font-family: var(--font-display); font-size:1.6rem; color:var(--band-text); margin-bottom: var(--sp-2); }
+.footer-grid h4{ color: var(--band-text); font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; font-family: var(--font-body); font-weight:600; }
 .footer-grid li{ margin-bottom: .6rem; font-size:.9rem; }
 .footer-bottom{
   display:flex; justify-content:space-between; align-items:center;
@@ -378,7 +384,7 @@ section{ padding: var(--sp-6) 0; position:relative; }
 .newsletter-form{ display:flex; gap:.6rem; margin-top: var(--sp-3); }
 .newsletter-form input{
   flex:1; padding: .8rem 1rem; border-radius: 999px; border:1px solid rgba(255,255,255,.2);
-  background: rgba(255,255,255,.06); color:var(--cream);
+  background: rgba(255,255,255,.06); color:var(--band-text);
 }
 .newsletter-form input::placeholder{ color: rgba(250,247,241,.5); }
 
@@ -420,3 +426,73 @@ section{ padding: var(--sp-6) 0; position:relative; }
 .muted{ color: var(--ash); }
 .empty-state{ text-align:center; padding: var(--sp-6) var(--sp-3); }
 .empty-state .icon{ font-size:3rem; margin-bottom: var(--sp-2); }
+
+/* ==========================================================================
+   DARK THEME
+   Toggled by adding data-theme="dark" to <html> (see js/theme.js).
+   --ink/--cream (and their variants) are used consistently throughout this
+   stylesheet as a contrasting pair, so re-pointing them here re-themes the
+   whole site. --band-bg/--band-text (footer, primary button) are deliberately
+   left out so those stay a constant dark accent band in both themes.
+   ========================================================================== */
+[data-theme="dark"]{
+  --ink:            #F2F0EA;
+  --ink-soft:       #D8D9E8;
+  --ash:            #9A9BB5;
+  --ash-light:      #5B5C78;
+  --cream:          #0B0B18;
+  --cream-dim:      #14141F;
+  --white:          #16161F;
+  --text-muted:     #B9B9C9;
+  --glow-softer:    rgba(91,127,255,.22);
+}
+
+[data-theme="dark"] .navbar{
+  background: rgba(11,11,24,.65);
+  border-bottom-color: rgba(255,255,255,.08);
+}
+[data-theme="dark"] .navbar.is-scrolled{
+  background: rgba(11,11,24,.9);
+  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+[data-theme="dark"] .mobile-panel{
+  background: rgba(11,11,24,.98);
+}
+[data-theme="dark"] .mobile-panel a{ border-bottom-color: rgba(255,255,255,.08); }
+
+[data-theme="dark"] .icon-btn{
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.1);
+}
+[data-theme="dark"] .icon-btn:hover{ background: rgba(255,255,255,.12); }
+
+[data-theme="dark"] .glass-card{
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.1);
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+
+[data-theme="dark"] .btn-ghost{
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.14);
+}
+[data-theme="dark"] .btn-ghost:hover{ background: rgba(255,255,255,.12); }
+
+[data-theme="dark"] .product-card .quick-actions button{
+  background: rgba(22,22,31,.9);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .form-field input,
+[data-theme="dark"] .form-field select,
+[data-theme="dark"] .form-field textarea{
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.14);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .skeleton::after{ background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); }
+
+/* Theme toggle button icon swap handled in JS by toggling display; this just
+   gives the button itself a little emphasis on hover, same as other icon-btns. */
+#themeToggle{ overflow:hidden; }
